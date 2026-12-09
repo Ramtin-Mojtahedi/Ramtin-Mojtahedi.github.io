@@ -8,7 +8,47 @@
 .day-bars .chart-fill{background:#397a70}
 .hours-label{display:inline-block;min-width:3.4ch}
 @media(max-width:760px){.chart-grid{grid-template-columns:1fr;gap:0}.chart-table th:first-child{width:43%}}
-.name-link{touch-action:manipulation}</style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span></div></header><main><section class="intro"><div><h1>Weekly attendance</h1></div></section><section aria-label="Attendance filters"><div class="controls"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">Full name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel report</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi"><span class="kpi-label">Shifts</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average shift hours</span><strong class="kpi-value" id="averageHours">—</strong></div></section><div class="chart-grid">
+.name-link{touch-action:manipulation}.mobile-filter-toggle{display:none}
+@media(max-width:600px){
+  .header-inner{min-height:52px;padding:6px 13px}
+  main{padding:16px 13px 28px}
+  .intro{margin-bottom:12px}
+  .intro h1{margin:0}
+  .attendance-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;margin-bottom:12px}
+  .mobile-filter-toggle{display:flex;align-items:center;gap:6px;min-width:0;order:1;grid-column:1;padding-inline:10px}
+  .mobile-filter-toggle::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;margin-right:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+  .mobile-filter-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
+  .mobile-filter-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding-inline:3px;border-radius:10px;background:#e2edf4;color:#244e68;font-size:.78rem;line-height:1}
+  #mobileFiltersToggle[data-count="0"] .mobile-filter-count,
+  #mobileFiltersToggle[data-count="0"]~.actions #resetFilters,
+  #mobileFiltersToggle[aria-expanded="false"] + #filterFields{display:none}
+  #filterFields{order:3;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:2px 0 3px}
+  #filterFields>.field:nth-child(-n+3){grid-column:1/-1}
+  #filterFields select,#filterFields input{font-size:16px;min-width:0;max-width:100%}
+  #filterFields input[type="date"]{appearance:auto;padding-inline:7px}
+  #filterFields input[type="date"]::-webkit-date-and-time-value{text-align:left}
+  .attendance-filters .actions{display:contents}
+  .attendance-filters #download{order:2;grid-column:2;min-height:44px}
+  .attendance-filters #resetFilters{order:5;grid-column:2;justify-self:end;min-height:44px}
+  .attendance-filters .chipbar{order:4;grid-column:1;min-width:0;margin:0}
+  .chip-prefix{display:none}
+  .chipbar .chip{box-sizing:border-box;max-width:100%;gap:2px;padding:0 0 0 8px;border-radius:8px;line-height:1.15}
+  .chip-name{min-width:0;overflow-wrap:anywhere}
+  .chip button{flex:none;min-width:44px;min-height:44px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
+  .kpis .kpi{display:flex;flex-direction:column;grid-column:auto;min-height:72px;padding:9px 8px}
+  .kpis .kpi-label{font-size:.82rem;line-height:1.2;margin-bottom:5px}
+  .kpis .kpi-value{margin-top:auto;font-size:clamp(1.4rem,5vw,1.8rem);line-height:1.07}
+  .panel{padding:12px 10px;margin-bottom:10px}
+  .panel-head{gap:8px;margin-bottom:6px}
+  .name-link{display:inline-flex;align-items:center;min-height:44px;width:100%;padding:4px 0}
+  #peopleBody td{padding-block:3px}
+  .shift-card{padding-block:8px}
+  .shift-card-top{align-items:center}
+}
+</style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span></div></header><main><section class="intro"><div><h1>Weekly attendance</h1></div></section><section class="attendance-filters" aria-label="Attendance filters">
+<button id="mobileFiltersToggle" class="button mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filterFields" data-count="0">Filters <span id="mobileFilterCount" class="mobile-filter-count" aria-hidden="true">0</span></button>
+<div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">Full name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel report</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi"><span class="kpi-label">Shifts</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average shift hours</span><strong class="kpi-value" id="averageHours">—</strong></div></section><div class="chart-grid">
   <section class="panel" aria-labelledby="peopleHeading">
     <div class="panel-head"><h2 id="peopleHeading">Hours by person</h2><span class="panel-count" id="peopleCount"></span></div>
     <table class="chart-table" aria-label="Hours by person">
@@ -50,7 +90,14 @@ function renderCharts(people, valid) {
   $('daysBody').innerHTML = dates.map(day => `<tr><td>${esc(dateLabel(day.date))}</td><td class="number">${day.shifts}</td><td class="number">${chartValue(day.minutes, peakDay, true)}</td></tr>`).join('') || empty;
 }
 
-function render(){options();const rows=selected(),valid=rows.filter(ready),minutes=valid.reduce((n,r)=>n+r.minutes,0);$('totalHours').textContent=number.format(minutes/60);$('shiftCount').textContent=number.format(valid.length);$('averageHours').textContent=valid.length?number.format(minutes/60/valid.length):'—';$('detailCount').textContent=`${rows.length} ${rows.length===1?'record':'records'}`;const email=state.personEmail,person=sample.find(r=>r.email===email);$('activeFilter').innerHTML=email?`Viewing <span class="chip">${esc(person?displayName(person.name):email)} <button type="button" id="clearPerson" aria-label="Clear person filter">×</button></span>`:'';const groups=new Map();for(const r of rows){if(!groups.has(r.email))groups.set(r.email,{name:r.name,email:r.email,shifts:0,minutes:0});const g=groups.get(r.email);if(ready(r)){g.shifts++;g.minutes+=r.minutes}}const people=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));renderCharts(people, valid);
+function updateMobileFilterCount() {
+  const count = [state.week !== 'all', state.personEmail, state.email, state.dateFrom, state.dateTo].filter(Boolean).length;
+  const toggle = $('mobileFiltersToggle');
+  toggle.setAttribute('data-count', String(count));
+  toggle.setAttribute('aria-label', count ? 'Filters, ' + count + ' active' : 'Filters');
+  $('mobileFilterCount').textContent = String(count);
+}
+function render(){options();updateMobileFilterCount();const rows=selected(),valid=rows.filter(ready),minutes=valid.reduce((n,r)=>n+r.minutes,0);$('totalHours').textContent=number.format(minutes/60);$('shiftCount').textContent=number.format(valid.length);$('averageHours').textContent=valid.length?number.format(minutes/60/valid.length):'—';$('detailCount').textContent=`${rows.length} ${rows.length===1?'record':'records'}`;const email=state.personEmail,person=sample.find(r=>r.email===email);$('activeFilter').innerHTML=email?`<span class="chip-prefix">Viewing </span><span class="chip"><span class="chip-name">${esc(person?displayName(person.name):email)}</span> <button type="button" id="clearPerson" aria-label="Clear person filter">×</button></span>`:'';const groups=new Map();for(const r of rows){if(!groups.has(r.email))groups.set(r.email,{name:r.name,email:r.email,shifts:0,minutes:0});const g=groups.get(r.email);if(ready(r)){g.shifts++;g.minutes+=r.minutes}}const people=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));renderCharts(people, valid);
 $('detailsBody').innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(dateLabel(r.date))}</td><td>${nameLink(r)}</td><td>${esc(r.start)}</td><td>${esc(r.finish)}</td><td class="number">${ready(r) ? number.format(r.minutes/60) : '—'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No shifts match these filters.</td></tr>';
 $('detailsMobile').innerHTML = rows.length ? rows.map(r => `<article class="shift-card"><div class="shift-card-top"><div>${nameLink(r)}</div><div class="shift-card-hours">${ready(r) ? number.format(r.minutes/60)+' h' : '—'}</div></div><div class="shift-card-date">${esc(dateLabel(r.date))}</div><div class="shift-card-time">${esc(r.start)}–${esc(r.finish)}</div></article>`).join('') : '<div class="empty">No shifts match these filters.</div>';
 $('download').disabled=!rows.length;}// Static formatting and relationships from the Excel report template.
@@ -160,12 +207,24 @@ for (const [id, key] of [['week','week'], ['person','personEmail'], ['email','em
     render();
   });
 }
-$('resetFilters').addEventListener('click', reset);
+$('mobileFiltersToggle').addEventListener('click', () => {
+  const toggle = $('mobileFiltersToggle');
+  toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+});
+$('resetFilters').addEventListener('click', () => {
+  const restoreFocus = document.activeElement === $('resetFilters') && window.matchMedia?.('(max-width:600px)').matches;
+  reset();
+  if (restoreFocus) $('mobileFiltersToggle').focus();
+});
 $('download').addEventListener('click', download);
 document.addEventListener('click', event => {
   if (event.target.closest?.('#clearPerson')) {
     clearName();
-    if (!event.detail) $('person').focus?.({preventScroll:true});
+    if (!event.detail) {
+      const toggle = $('mobileFiltersToggle');
+      const collapsed = window.matchMedia?.('(max-width:600px)').matches && toggle.getAttribute('aria-expanded') === 'false';
+      (collapsed ? toggle : $('person')).focus?.({preventScroll:true});
+    }
     return;
   }
   const button = event.target.closest?.('[data-person]');
