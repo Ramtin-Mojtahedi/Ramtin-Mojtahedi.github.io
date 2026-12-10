@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "checked_at": "2026-12-10T13:20:48Z",
   "linkedin_activity": "https://www.linkedin.com/in/ramtin-mojtahedi/recent-activity/all/",
   "items": [
@@ -23,14 +23,15 @@
       ],
       "images": [
         {
-          "src": "https://media.licdn.com/dms/image/v2/D5622AQHj4nDPyxMb5w/feedshare-shrink_800/B56aFbo7PWGQAc-/0/1792538817750?e=1796860800&v=beta&t=NeBb44pVukqjO1cGhQPEjY5HNqqTWYi8klrdU5hSRNE",
+          "src": "/assets/news/linkedin-7518452739480215552.jpg",
           "alt": "Original image attached to Ramtin Mojtahedi’s LinkedIn post about the Cross-Institute Research Mentorship Program",
           "credit": "Ramtin Mojtahedi · Original LinkedIn post media",
           "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7518452739480215552/",
-          "original_url": "https://media.licdn.com/dms/image/v2/D5622AQHj4nDPyxMb5w/feedshare-shrink_800/B56aFbo7PWGQAc-/0/1792538817750?e=1796860800&v=beta&t=NeBb44pVukqjO1cGhQPEjY5HNqqTWYi8klrdU5hSRNE",
-          "width": 681,
-          "height": 511,
-          "kind": "original-post-media"
+          "original_url": "https://media.licdn.com/dms/image/v2/D5622AQHj4nDPyxMb5w/feedshare-shrink_800/B56aFbo7PWGQAc-/0/1792538817750?e=1798675200&v=beta&t=TT2OufSwDQfswoxW921T0BvTUsuqL7sJFQ_V-6kyEWY",
+          "width": 800,
+          "height": 600,
+          "kind": "original-post-media",
+          "sha256": "19344874a8023d03b2858da9bb72ddffb0bb3737a480abfe7364272ef834b422"
         }
       ]
     },
@@ -53,14 +54,15 @@
       ],
       "images": [
         {
-          "src": "https://media.licdn.com/dms/image/v2/D5622AQHXL7_Z04W76Q/feedshare-shrink_800/B56aFbg6vBIUAg-/0/1792536719800?e=1796860800&v=beta&t=kD6XfaOH10R8Co4Frp4kwo4X3C-a4PqLmuofJKqx58o",
+          "src": "/assets/news/linkedin-7518443940417601536.jpg",
           "alt": "Original image attached to Ramtin Mojtahedi’s LinkedIn post about Queen’s Homecoming",
           "credit": "Ramtin Mojtahedi · Original LinkedIn post media",
           "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7518443940417601536/",
-          "original_url": "https://media.licdn.com/dms/image/v2/D5622AQHXL7_Z04W76Q/feedshare-shrink_800/B56aFbg6vBIUAg-/0/1792536719800?e=1796860800&v=beta&t=kD6XfaOH10R8Co4Frp4kwo4X3C-a4PqLmuofJKqx58o",
-          "width": 681,
-          "height": 498,
-          "kind": "original-post-media"
+          "original_url": "https://media.licdn.com/dms/image/v2/D5622AQHXL7_Z04W76Q/feedshare-shrink_800/B56aFbg6vBIUAg-/0/1792536719800?e=1798675200&v=beta&t=OnRLsG_v9jKm6jze9vTzdUo6o4xf-DPLivzHdMr73Bc",
+          "width": 800,
+          "height": 585,
+          "kind": "original-post-media",
+          "sha256": "d9e27d17b22936ce34a5837b4e1a03baeb223e2122ed1516732c7e44566a00dc"
         }
       ]
     },
@@ -83,14 +85,15 @@
       ],
       "images": [
         {
-          "src": "https://media.licdn.com/dms/image/v2/D5622AQFJHiIMv-SUJw/feedshare-shrink_800/B56aFGfU6tJcAc-/0/1792183980136?e=1796860800&v=beta&t=fE1xomDzRRsxeXY9l_gp3TRNSwOSDLSLBB808dGQXSA",
+          "src": "/assets/news/linkedin-7516964444380487680.jpg",
           "alt": "Original image attached to Ramtin Mojtahedi’s LinkedIn post about the 2026 iBEST Symposium",
           "credit": "Ramtin Mojtahedi · Original LinkedIn post media",
           "source_url": "https://www.linkedin.com/feed/update/urn:li:activity:7516964444380487680/",
-          "original_url": "https://media.licdn.com/dms/image/v2/D5622AQFJHiIMv-SUJw/feedshare-shrink_800/B56aFGfU6tJcAc-/0/1792183980136?e=1796860800&v=beta&t=fE1xomDzRRsxeXY9l_gp3TRNSwOSDLSLBB808dGQXSA",
-          "width": 681,
-          "height": 768,
-          "kind": "original-post-media"
+          "original_url": "https://media.licdn.com/dms/image/v2/D5622AQFJHiIMv-SUJw/feedshare-shrink_800/B56aFGfU6tJcAc-/0/1792183980136?e=1798675200&v=beta&t=xZQS900kVh_G6WeDW_YuGhoaWteyMGKt9XhkC5ZptC0",
+          "width": 800,
+          "height": 902,
+          "kind": "original-post-media",
+          "sha256": "c032db471666c5849d8c1c33def66815acdc6171cd2946910c63f5e7e23a4732"
         }
       ]
     },
