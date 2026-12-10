@@ -11,51 +11,77 @@
 .day-bars .chart-fill{background:#397a70}
 .hours-label{display:inline-block;min-width:3.4ch}
 @media(max-width:760px){.chart-grid{grid-template-columns:1fr;gap:0}.chart-table th:first-child{width:43%}}
-.name-link{touch-action:manipulation}.mobile-filter-toggle{display:none}
+.name-link{touch-action:manipulation}
+.header-inner{min-height:46px;padding-block:3px}
+.brand img{width:116px;height:35px}
+main{padding-top:10px}
+.attendance-filters{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:5px 8px;margin-bottom:8px}
+.attendance-filters h1{grid-row:1;grid-column:1;font-size:clamp(1.5rem,3vw,2rem)}
+.mobile-filter-toggle{display:flex;align-items:center;gap:6px;grid-column:2;grid-row:1}
+.mobile-filter-toggle::after,.shift-disclosure .panel-head::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+.mobile-filter-toggle[aria-expanded="true"]::after,.shift-disclosure[open] .panel-head::after{transform:translateY(2px) rotate(225deg)}
+.mobile-filter-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding-inline:3px;border-radius:10px;background:#e2edf4;color:#244e68;font-size:.78rem;line-height:1}
+#mobileFiltersToggle[data-count="0"] .mobile-filter-count,#mobileFiltersToggle[data-count="0"]~.actions #resetFilters,#mobileFiltersToggle[aria-expanded="false"] + #filterFields{display:none}
+#filterFields{grid-row:2;grid-column:1/-1;margin:0;gap:6px 8px}
+#filterFields select,#filterFields input{font-size:1rem;min-width:0;max-width:100%}
+#filterFields input[type="date"]{appearance:auto;padding-inline:7px}
+#filterFields input[type="date"]::-webkit-date-and-time-value{text-align:left}
+.attendance-filters .actions{display:contents}
+.attendance-filters .button{min-height:44px;padding:7px 11px;font-size:.9rem}
+.attendance-filters #download{grid-row:1;grid-column:3}
+.attendance-filters #resetFilters{grid-row:3;grid-column:3;justify-self:end}
+.attendance-filters .chipbar{grid-row:3;grid-column:1/3;min-width:0;margin:0}
+.chip-prefix{display:none}
+.chipbar .chip{box-sizing:border-box;max-width:100%;gap:2px;padding:0 0 0 8px;border-radius:8px;line-height:1.15}
+.chip-name{min-width:0;overflow-wrap:anywhere}
+.chip button{flex:none;min-width:44px;min-height:44px}
+.kpi{min-height:62px;padding:7px 12px}
+.kpi-label{font-size:.85rem;margin-bottom:2px}
+.kpi-value{font-size:1.75rem}
+.shift-disclosure{padding:0}
+.shift-disclosure summary{cursor:pointer;list-style:none;border-radius:inherit;padding:0 12px}
+.shift-disclosure summary:hover{background:#f4f8fa}
+.shift-disclosure summary::-webkit-details-marker{display:none}
+.shift-disclosure .panel-head{height:auto;min-height:46px;align-items:center;gap:8px;margin:0;font-size:1.08rem}
+.shift-disclosure .panel-count{margin-left:auto;font-weight:500}
+.shift-disclosure .panel-head::after{color:#5c6d7c;margin-left:2px}
+.shift-disclosure .shift-content{padding:0 12px 8px}
+.chart-grid .panel{padding:8px 12px}
+.chart-grid h2{font-size:1.12rem}
+.chart-table td,.chart-table th{padding-block:4px}
 @media(max-width:600px), (min-width:601px) and (max-width:950px) and (max-height:500px) and (orientation:landscape){
   .detail-desktop{display:none}
   .detail-mobile{display:block}
   .chart-grid{grid-template-columns:1fr;gap:0}
   .chart-table th:first-child{width:43%}
-  .header-inner{min-height:44px;padding:4px 13px}
-  main{padding:10px 13px 22px}
-  .intro{margin-bottom:8px}
-  .intro h1{margin:0}
-  .attendance-filters{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;margin-bottom:8px}
-  .mobile-filter-toggle{display:flex;align-items:center;gap:6px;min-width:0;order:1;grid-column:1;padding-inline:10px}
-  .mobile-filter-toggle::after{content:"";flex:none;width:7px;height:7px;margin-left:auto;margin-right:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
-  .mobile-filter-toggle[aria-expanded="true"]::after{transform:translateY(2px) rotate(225deg)}
-  .mobile-filter-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding-inline:3px;border-radius:10px;background:#e2edf4;color:#244e68;font-size:.78rem;line-height:1}
-  #mobileFiltersToggle[data-count="0"] .mobile-filter-count,
-  #mobileFiltersToggle[data-count="0"]~.actions #resetFilters,
-  #mobileFiltersToggle[aria-expanded="false"] + #filterFields{display:none}
-  #filterFields{order:3;grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin:2px 0 3px}
+  .header-inner{min-height:40px;padding:3px 12px}
+  .brand img{width:105px;height:32px}
+  main{padding:7px 11px 18px}
+  #filterFields{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}
   #filterFields>.field:nth-child(-n+3){grid-column:1/-1}
-  #filterFields select,#filterFields input{font-size:16px;min-width:0;max-width:100%}
-  #filterFields input[type="date"]{appearance:auto;padding-inline:7px}
-  #filterFields input[type="date"]::-webkit-date-and-time-value{text-align:left}
-  .attendance-filters .actions{display:contents}
-  .attendance-filters #download{order:2;grid-column:2;min-height:44px}
-  .attendance-filters #resetFilters{order:5;grid-column:2;justify-self:end;min-height:44px}
-  .attendance-filters .chipbar{order:4;grid-column:1;min-width:0;margin:0}
-  .chip-prefix{display:none}
-  .chipbar .chip{box-sizing:border-box;max-width:100%;gap:2px;padding:0 0 0 8px;border-radius:8px;line-height:1.15}
-  .chip-name{min-width:0;overflow-wrap:anywhere}
-  .chip button{flex:none;min-width:44px;min-height:44px}
-  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
-  .kpis .kpi{display:flex;flex-direction:column;grid-column:auto;min-height:66px;padding:7px 8px}
-  .kpis .kpi-label{font-size:.82rem;line-height:1.2;margin-bottom:5px}
-  .kpis .kpi-value{margin-top:auto;font-size:clamp(1.4rem,5vw,1.8rem);line-height:1.07}
-  .panel{padding:10px;margin-bottom:8px}
-  .panel-head{gap:8px;margin-bottom:3px}
-  .name-link{display:inline-flex;align-items:center;min-height:44px;width:100%;padding:4px 0}
-  #peopleBody td{padding-block:3px}
-  .shift-card{padding-block:4px}
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:6px}
+  .kpis .kpi{display:flex;flex-direction:column;grid-column:auto;min-height:58px;padding:6px 7px}
+  .kpis .kpi-label{font-size:.8rem;line-height:1.2;margin-bottom:2px}
+  .kpis .kpi-value{margin-top:auto;font-size:clamp(1.4rem,5vw,1.7rem);line-height:1.06}
+  .panel{margin-bottom:6px}
+  .panel-head{gap:8px;margin-bottom:2px}
+  .name-link{display:inline-flex;align-items:center;min-height:44px;width:100%;padding:2px 0}
+  #peopleBody td{padding-block:0}
+  .shift-card{padding-block:3px}
   .shift-card-top{align-items:center}
 }
-</style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span></div></header><main><section class="intro"><div><h1>Weekly attendance</h1></div></section><section class="attendance-filters" aria-label="Attendance filters">
+@media(max-width:490px){
+  .attendance-filters{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 6px}
+  .attendance-filters h1{grid-column:1/-1}
+  .mobile-filter-toggle{grid-row:2;grid-column:1;justify-content:center}
+  .attendance-filters #download{grid-row:2;grid-column:2}
+  #filterFields{grid-row:3}
+  .attendance-filters #resetFilters{grid-row:4;grid-column:2}
+  .attendance-filters .chipbar{grid-row:4;grid-column:1}
+}
+</style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span></div></header><main><section class="attendance-filters" aria-label="Attendance filters"><h1>Weekly attendance</h1>
 <button id="mobileFiltersToggle" class="button mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filterFields" data-count="0">Filters <span id="mobileFilterCount" class="mobile-filter-count" aria-hidden="true">0</span></button>
-<div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">Full name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel report</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi"><span class="kpi-label">Shifts</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average shift hours</span><strong class="kpi-value" id="averageHours">—</strong></div></section><div class="chart-grid">
+<div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">Full name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi"><span class="kpi-label">Shifts</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average shift hours</span><strong class="kpi-value" id="averageHours">—</strong></div></section><div class="chart-grid">
   <section class="panel" aria-labelledby="peopleHeading">
     <div class="panel-head"><h2 id="peopleHeading">Hours by person</h2><span class="panel-count" id="peopleCount"></span></div>
     <table class="chart-table" aria-label="Hours by person" aria-describedby="personFilterHint">
@@ -71,7 +97,7 @@
       <tbody id="daysBody"></tbody>
     </table>
   </section>
-</div><section class="panel" aria-labelledby="detailsHeading"><div class="panel-head"><h2 id="detailsHeading">Shift details</h2><span class="panel-count" id="detailCount"></span></div><div class="detail-desktop" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Shift details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile" id="detailsMobile" aria-label="Shift details"></div></section></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);const sample=[{date:'2026-12-01',name:'Nika Farzan',email:'nika.farzan@example.com',start:'09:00',finish:'17:00',minutes:480,type:'Sample',status:'Ready',review:''},{date:'2026-12-02',name:'Nika Farzan',email:'nika.farzan@example.com',start:'09:30',finish:'17:00',minutes:450,type:'Sample',status:'Ready',review:''},{date:'2026-12-02',name:'Arman Navidi',email:'arman.navidi@example.com',start:'10:00',finish:'16:00',minutes:360,type:'Sample',status:'Ready',review:''},{date:'2026-12-08',name:'Darya Mehran',email:'darya.mehran@example.com',start:'08:30',finish:'17:00',minutes:510,type:'Sample',status:'Ready',review:''}];const state={week:'all',personEmail:'',email:'',dateFrom:'',dateTo:''};const number=new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const monday=iso=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)};const dateLabel=iso=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(iso+'T12:00:00Z'));const weekLabel=iso=>{const d=new Date(iso+'T12:00:00Z'),end=new Date(d);end.setUTCDate(end.getUTCDate()+6);const fmt=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});return `${fmt.format(d)} – ${fmt.format(end)}, ${end.getUTCFullYear()}`};const ready=r=>r.status==='Ready'&&Number.isFinite(r.minutes);function source(){return sample}function selected(){return source().filter(r=>(state.week==='all'||monday(r.date)===state.week)&&(!state.personEmail||r.email===state.personEmail)&&(!state.email||r.email===state.email)&&(!state.dateFrom||r.date>=state.dateFrom)&&(!state.dateTo||r.date<=state.dateTo)).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start))}function fillSelect(id,items,allLabel,current){const el=$(id);el.replaceChildren(new Option(allLabel,id==='week'?'all':''));for(const [value,label] of items)el.add(new Option(label,value));el.value=[...el.options].some(x=>x.value===current)?current:el.options[0].value;return el.value}function options(){const data=source();state.week=fillSelect('week',[...new Set(data.map(r=>monday(r.date)))].sort().reverse().map(w=>[w,weekLabel(w)]),'All weeks',state.week);const people=[...new Map(data.map(r=>[r.email,displayName(r.name)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));state.personEmail=fillSelect('person',people,'All employees',state.personEmail);state.email=fillSelect('email',people.map(([email])=>[email,email]).sort(),'All addresses',state.email);$('dateFrom').value=state.dateFrom;$('dateTo').value=state.dateTo}const displayName = name => name + ' (Sample)';
+</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Shift details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><div class="detail-desktop" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Shift details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile" id="detailsMobile" aria-label="Shift details"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);const sample=[{date:'2026-12-01',name:'Nika Farzan',email:'nika.farzan@example.com',start:'09:00',finish:'17:00',minutes:480,type:'Sample',status:'Ready',review:''},{date:'2026-12-02',name:'Nika Farzan',email:'nika.farzan@example.com',start:'09:30',finish:'17:00',minutes:450,type:'Sample',status:'Ready',review:''},{date:'2026-12-02',name:'Arman Navidi',email:'arman.navidi@example.com',start:'10:00',finish:'16:00',minutes:360,type:'Sample',status:'Ready',review:''},{date:'2026-12-08',name:'Darya Mehran',email:'darya.mehran@example.com',start:'08:30',finish:'17:00',minutes:510,type:'Sample',status:'Ready',review:''}];const state={week:'all',personEmail:'',email:'',dateFrom:'',dateTo:''};const number=new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const monday=iso=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)};const dateLabel=iso=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(iso+'T12:00:00Z'));const weekLabel=iso=>{const d=new Date(iso+'T12:00:00Z'),end=new Date(d);end.setUTCDate(end.getUTCDate()+6);const fmt=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});return `${fmt.format(d)} – ${fmt.format(end)}, ${end.getUTCFullYear()}`};const ready=r=>r.status==='Ready'&&Number.isFinite(r.minutes);function source(){return sample}function selected(){return source().filter(r=>(state.week==='all'||monday(r.date)===state.week)&&(!state.personEmail||r.email===state.personEmail)&&(!state.email||r.email===state.email)&&(!state.dateFrom||r.date>=state.dateFrom)&&(!state.dateTo||r.date<=state.dateTo)).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start))}function fillSelect(id,items,allLabel,current){const el=$(id);el.replaceChildren(new Option(allLabel,id==='week'?'all':''));for(const [value,label] of items)el.add(new Option(label,value));el.value=[...el.options].some(x=>x.value===current)?current:el.options[0].value;return el.value}function options(){const data=source();state.week=fillSelect('week',[...new Set(data.map(r=>monday(r.date)))].sort().reverse().map(w=>[w,weekLabel(w)]),'All weeks',state.week);const people=[...new Map(data.map(r=>[r.email,displayName(r.name)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));state.personEmail=fillSelect('person',people,'All employees',state.personEmail);state.email=fillSelect('email',people.map(([email])=>[email,email]).sort(),'All addresses',state.email);$('dateFrom').value=state.dateFrom;$('dateTo').value=state.dateTo}const displayName = name => name + ' (Sample)';
 const nameLink=r=>`<button type="button" class="name-link" data-person="${esc(r.email)}" aria-pressed="${state.personEmail===r.email}" aria-label="Filter to ${esc(displayName(r.name))}">${esc(displayName(r.name))}</button>`;function chartValue(minutes, maximum, day = false) {
   const width = maximum ? 100 * minutes / maximum : 0;
   const classes = day ? 'chart-value day-bars' : 'chart-value';
@@ -229,7 +255,7 @@ $('mobileFiltersToggle').addEventListener('click', () => {
   toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
 });
 $('resetFilters').addEventListener('click', () => {
-  const restoreFocus = document.activeElement === $('resetFilters') && window.matchMedia?.('(max-width:600px), (min-width:601px) and (max-width:950px) and (max-height:500px) and (orientation:landscape)').matches;
+  const restoreFocus = document.activeElement === $('resetFilters');
   reset();
   if (restoreFocus) $('mobileFiltersToggle').focus();
 });
@@ -239,7 +265,7 @@ document.addEventListener('click', event => {
     clearName();
     if (!event.detail) {
       const toggle = $('mobileFiltersToggle');
-      const collapsed = window.matchMedia?.('(max-width:600px), (min-width:601px) and (max-width:950px) and (max-height:500px) and (orientation:landscape)').matches && toggle.getAttribute('aria-expanded') === 'false';
+      const collapsed = toggle.getAttribute('aria-expanded') === 'false';
       (collapsed ? toggle : $('person')).focus?.({preventScroll:true});
     }
     return;
