@@ -107,35 +107,15 @@ main{padding-top:10px}
 @media(max-width:760px){.day-empty{min-height:115px}.chart-table #peopleBody{max-height:calc(var(--chart-row-height) * 4.5)}}
 
 [hidden]{display:none!important}
-#gate{max-width:490px;margin:clamp(14px,9vh,110px) auto;padding:16px}
-#login{background:white;padding:clamp(22px,5vw,36px);border:1px solid #dce4eb;border-radius:18px;box-shadow:0 8px 32px #14395908}
-#login h1{font-size:clamp(1.55rem,5vw,1.86rem);margin:0 0 10px}
-#login p{color:#455c70;margin:0 0 24px;line-height:1.5}
-#login label{font-weight:650;display:block;margin-bottom:6px}
-#login input{width:100%;min-height:48px;font-size:1.1rem;border:1px solid #9daebe;border-radius:9px;padding:8px 12px}
-#login .button{margin-top:16px;width:100%;min-height:48px;font-size:1rem}
-#login #error:not(:empty){color:#943c22;margin-top:14px}
-#fallback{display:block;color:#165482;margin-top:8px}
-#session{display:flex;align-items:center;gap:12px}
-#sync{font-size:.84rem;color:#496378;text-align:right}
-#lock{padding:7px 14px;min-height:38px}
+#sync {font-size:.85rem;font-weight:600;color:#396457}
+#sync:not(:empty)::before{content:"";display:inline-block;vertical-align:.06em;width:.55em;height:.55em;border-radius:50%;margin-right:.45em;background:#349476}
+#sync.offline{color:#875214}
+#sync.offline::before{background:#c18532}
+#loading{padding-top:32px;color:#425c73;font-size:1.05rem}
 .flag{display:block;font-weight:500;color:#884414}
-@media(max-width:500px){#session{gap:7px}#sync{font-size:.74rem;max-width:108px}#lock{padding:6px 10px}}
-</style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span><div id="session" hidden><span id="sync"></span><button class="button" id="lock" type="button">Lock</button></div></div></header>
-<main id="gate">
-<form id="login" autocomplete="off">
-<h1>Attendance dashboard</h1>
-<p>Enter your management access code to view hours and download the timesheet.</p>
-<label for="code">Access code</label>
-<input id="code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required maxlength="48">
-<button id="unlock" class="button button-primary" type="submit">View dashboard</button>
-<div id="error" role="alert"></div>
-<a id="fallback" href="https://script.google.com/a/macros/polyten.ca/s/AKfycbywWKul-tRehYO2vDwV_rCXuqZo8iKo6VZRIIDWT9kMhHJlEl5hkpxeyPpdJd5uTlD--A/exec" hidden rel="noreferrer">Open the dashboard directly in Google</a>
-<noscript>Enable JavaScript to use the dashboard.</noscript>
-</form>
-</main>
-<main id="report" hidden>
-<section class="attendance-filters" aria-label="Attendance filters"><h1>Weekly attendance</h1>
+</style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span><span id="sync" role="status"></span></div></header>
+<main id="loading" role="status">Loading weekly attendance…<noscript> Enable JavaScript to view attendance.</noscript></main>
+<main id="report" hidden><section class="attendance-filters" aria-label="Attendance filters"><h1>Weekly attendance</h1>
 <button id="mobileFiltersToggle" class="button mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filterFields" data-count="0">Filters <span id="mobileFilterCount" class="mobile-filter-count" aria-hidden="true">0</span></button>
 <div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">Employee</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section>
 <section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi" role="group" aria-labelledby="shiftCountLabel" aria-describedby="shiftDefinition"><span class="kpi-label" id="shiftCountLabel">Time entries</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average hours per entry</span><strong class="kpi-value" id="averageHours">—</strong></div><p id="shiftDefinition" class="shift-definition">Each time entry records when one employee started and finished work. Daily totals include everyone in the current view.</p></section><div class="chart-grid" id="attendanceCharts">
@@ -157,7 +137,7 @@ main{padding-top:10px}
     </table>
   </section>
 </div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Time entry details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><table id="shiftScroll" class="record-table detail-desktop" role="table" aria-label="Time entry details"><thead role="rowgroup"><tr role="row"><th id="detailDate" scope="col">Date</th><th id="detailEmployee" scope="col">Employee</th><th id="detailStart" scope="col">Start</th><th id="detailFinish" scope="col">Finish</th><th id="detailHours" class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody" class="scroll-list" role="rowgroup" tabindex="-1"></tbody></table><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
-let roster=[],records=[],token='';
+let roster=[],records=[];
 const state = { week:'all', personName:'', email:'', dateFrom:'', dateTo:'' };
 const number = new Intl.NumberFormat('en-CA', {maximumFractionDigits:2});
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -284,7 +264,7 @@ function render() {
 
 $('detailsBody').innerHTML = rows.length ? rows.map(r => `<tr role="row"><td headers="detailDate">${esc(dateLabel(r.date))}</td><td headers="detailEmployee">${nameLink(r)}${!ready(r) ? '<small class="flag">'+esc(r.review || "Review hours")+'</small>' : ''}</td><td headers="detailStart">${esc(r.start)}</td><td headers="detailFinish">${esc(r.finish)}</td><td headers="detailHours" class="number">${ready(r) ? number.format(r.minutes/60) : '—'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No time entries match these filters.</td></tr>';
 $('detailsMobile').innerHTML = rows.length ? rows.map(r => `<article class="shift-card"><div class="shift-card-top"><div>${nameLink(r)}${!ready(r) ? '<small class="flag">'+esc(r.review || "Review hours")+'</small>' : ''}</div><div class="shift-card-hours">${ready(r) ? number.format(r.minutes/60)+' h' : '—'}</div></div><div class="shift-card-date">${esc(dateLabel(r.date))}</div><div class="shift-card-time">${esc(r.start)}–${esc(r.finish)}</div></article>`).join('') : '<div class="empty">No time entries match these filters.</div>';
-$('download').disabled=!token;
+$('download').disabled=false;
 $('detailsBody').classList.toggle('long-list', rows.length > 10);
 $('detailsMobile').classList.toggle('long-list', rows.length > 10);
 updateScrollFocus();
@@ -366,7 +346,10 @@ function timesheetDrawing_(singleBlock) {
 }
 
 function timesheetMonthPeople_(records) {
-  const people = new Map(visibleRoster().map(name => [name, {name, days:new Map()}]));
+  // The HR workbook uses a different column order than the emailed roster.
+  const visible = visibleRoster();
+  const order = roster.length === 7 ? [3,4,0,1,5,2,6].map(i => roster[i]).filter(n => visible.includes(n)) : visible;
+  const people = new Map(order.map(name => [name, {name, days:new Map()}]));
   for (const item of records) {
     const person = people.get(item.name);
     if (!person) continue;
@@ -392,9 +375,18 @@ function monthlySheetXml_(month, people, bounds, monthName, hasLogo) {
   }));
   const last = blocks[blocks.length - 1].cols[5];
   const merges = ['B9:' + last + '9'];
-  const widths = [1.71];
-  blocks.forEach(() => widths.push(17.29,12.29,10.72,12.43,10.86,1.14));
-  const columns = widths.map((width,i) => '<col min="' + (i+1) + '" max="' +
+  // Widths from the original workbook. Column P uses Excel's default width.
+  const widths = [
+    1.7109375,
+    17.28515625,12.28515625,10.7109375,12.42578125,10.85546875,1.140625,
+    18,11.85546875,10.42578125,12.28515625,9.5703125,1.140625,
+    18,11.85546875,null,10.28515625,15.42578125,1,
+    16.85546875,11.5703125,10.28515625,10.42578125,11.140625,0.85546875,
+    16.5703125,11.42578125,10.5703125,10.28515625,11.42578125,0.85546875,
+    17.5703125,11.7109375,10.28515625,10.140625,11.85546875,0.85546875,
+    17.5703125,11.7109375,10.28515625,10.140625,11.28515625,0.85546875
+  ].slice(0,1 + blocks.length * 6);
+  const columns = widths.map((width,i) => width == null ? '' : '<col min="' + (i+1) + '" max="' +
     (i+1) + '" width="' +width + '" customWidth="1"/>').join('');
   const titleCells = [];
   for (let i = 2; i <= widths.length; i++) titleCells.push(timesheetCell_(timesheetCol_(i),9,i===2 ? 'EMPLOYEE TIME SHEET' : null,12));
@@ -403,7 +395,7 @@ function monthlySheetXml_(month, people, bounds, monthName, hasLogo) {
   for (const block of blocks) {
     const [date,day] = block.cols;
     names.push(timesheetCell_(date,12,'EMPLOYEE NAME:',1),timesheetCell_(day,12,block.person.name,2));
-    merges.push(day + '12:' + block.cols[4] + '12');
+    names.push(timesheetCell_(block.cols[2],12,null,2),timesheetCell_(block.cols[3],12,null,2));
     ['DATE','DAYS','TIME IN','TIME OUT','NUMBER OF HOURS'].forEach((name,i) =>
       headers.push(timesheetCell_(block.cols[i],14,name,[3,4,5,5,6][i])));
   }
@@ -439,7 +431,8 @@ function monthlySheetXml_(month, people, bounds, monthName, hasLogo) {
             ')=2,' + duration + ',"")</f>' + cached + '</c>');
         }
       });
-      rows.push(timesheetRow_(row,cells));
+      const lastDate = day === finalDay || iso === bounds.to;
+      rows.push(timesheetRow_(row,cells,lastDate && shift + 1 === rowCount ? 15.75 : null));
     }
   }
   const totals = [];
@@ -612,7 +605,7 @@ function reportZip(parts) {
 }
 
 function download() {
-  if (!token || expired()) return;
+  if (!roster.length) return;
   const rows = selected();
   const today = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Toronto', year: 'numeric', month: '2-digit', day: '2-digit'
@@ -715,121 +708,49 @@ document.addEventListener('dblclick', event => {
   if (button && state.personName === button.dataset.person) clearName();
 });
 const endpoint='https://script.google.com/macros/s/AKfycbywWKul-tRehYO2vDwV_rCXuqZo8iKo6VZRIIDWT9kMhHJlEl5hkpxeyPpdJd5uTlD--A/exec';
-let sessionNo=0, timer=0, expiresAt=0, expiryTimer=0, previous='', reading=false;
-async function request(action,fields) {
+let timer, previous='', reading=false;
+async function refresh() {
+  if (reading || document.hidden) return;
+  reading=true;
+  clearTimeout(timer);
   const control=new AbortController();
-  const timeout=setTimeout(()=>control.abort(),30000);
+  const timeout=setTimeout(()=>control.abort(),26000);
   try {
     const response=await fetch(endpoint,{
       method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
       redirect:'follow',headers:{'Content-Type':'text/plain;charset=utf-8'},
-      body:JSON.stringify({action,...fields}),signal:control.signal
+      body:JSON.stringify({action:'weekly'}),signal:control.signal
     });
-    if (!response.ok) throw Error('Connection unavailable');
-    const value=await response.json();
-    if (!value || value.error) throw Error('Unable to read attendance');
-    return value;
-  } finally { clearTimeout(timeout); }
-}
-function showGate(message='',failed=false) {
-  sessionNo++;
-  clearTimeout(timer);
-  clearTimeout(expiryTimer);
-  token=''; previous=''; records=[]; roster=[]; reading=false; expiresAt=0;
-  $('report').hidden=true;
-  $('session').hidden=true;
-  $('shiftDetails').open=false;
-  $('mobileFiltersToggle').setAttribute('aria-expanded','false');
-  $('sync').textContent='';
-  reset();
-  $('code').value='';
-  $('unlock').disabled=false;
-  $('unlock').textContent='View dashboard';
-  $('error').textContent=message;
-  $('fallback').hidden=!failed;
-  $('gate').hidden=false;
-}
-function expired() {
-  if (!token) return true;
-  if (Date.now() < expiresAt) return false;
-  showGate('Your session expired. Enter your access code again.');
-  return true;
-}
-function scheduleRead() {
-  clearTimeout(timer);
-  if (token && !document.hidden) timer=setTimeout(refresh,5000);
-}
-async function refresh() {
-  if (expired() || reading) return;
-  const current=sessionNo;
-  reading=true;
-  clearTimeout(timer);
-  try {
-    const data=await request('read',{token});
-    if (current!==sessionNo || expired()) return;
-    if (data.locked) return showGate('Your session expired. Enter your access code again.');
-    if (!Array.isArray(data.employees) || !Array.isArray(data.records)) throw Error('Response unavailable');
-    const payload=JSON.stringify([data.employees,data.records]);
-    $('gate').hidden=true;
-    $('report').hidden=false;
-    $('session').hidden=false;
+    if (!response.ok) throw Error('Unable to load hours');
+    const result=await response.json();
+    if (!Array.isArray(result.employees) || !Array.isArray(result.records)) throw Error('Unable to load hours');
+    const payload=JSON.stringify([result.employees,result.records]);
     if (payload!==previous) {
-      roster=data.employees.slice();
-      records=data.records.map(r=>({...r,date:r.date||'',start:r.start||'',finish:r.finish||''}));
+      roster=result.employees.slice();
+      records=result.records.map(r=>({...r,date:r.date||'',start:r.start||'',finish:r.finish||''}));
+      $('report').hidden=false;
+      $('loading').hidden=true;
       render();
       previous=payload;
     }
-    $('sync').textContent='Live · View only';
-  } catch (e) {
-    if (current!==sessionNo) return;
+    $('sync').textContent='Live';
+    $('sync').classList.toggle('offline',false);
+  } catch (error) {
+    $('sync').textContent='Offline · Retrying';
+    $('sync').classList.toggle('offline',true);
     if (!previous) {
-      const old=token;
-      showGate('Unable to load attendance. Try again or use the direct link.',true);
-      request('lock',{token:old}).catch(()=>{});
-    } else $('sync').textContent='Offline · Retrying';
-  } finally {
-    if (current===sessionNo) { reading=false; scheduleRead(); }
-  }
-}
-$('login').addEventListener('submit',async event=>{
-  event.preventDefault();
-  if ($('unlock').disabled || token) return;
-  const code=$('code').value.trim();
-  if (!code) { $('error').textContent='Enter your access code.'; return; }
-  $('code').value='';
-  $('error').textContent='';
-  $('fallback').hidden=true;
-  $('unlock').disabled=true;
-  $('unlock').textContent='Opening…';
-  const current=++sessionNo;
-  try {
-    const result=await request('open',{code});
-    if (current!==sessionNo) return;
-    if (result.ok===false) {
-      showGate('That access code was not recognized. Please try again.');
-      $('code').focus();
-      return;
+      $('loading').hidden=false;
+      $('loading').textContent='Attendance is temporarily unavailable. Retrying automatically…';
+      $('report').hidden=true;
     }
-    if (!result.ok || !result.token) throw Error('Unable to open');
-    token=result.token;
-    const duration=1000*Math.min(Number(result.seconds)||14400,14400);
-    expiresAt=Date.now()+duration;
-    expiryTimer=setTimeout(()=>{ if (current===sessionNo) expired(); },duration+10);
-    await refresh();
-  } catch (e) {
-    if (current===sessionNo) showGate('Could not connect. Try again or use the direct link.',true);
+  } finally {
+    clearTimeout(timeout);
+    reading=false;
+    if (!document.hidden) timer=setTimeout(refresh,5000);
   }
-});
-function lockView() {
-  const previousToken=token;
-  showGate();
-  if (previousToken) request('lock',{token:previousToken}).catch(()=>{});
 }
-$('lock').addEventListener('click',()=>{lockView();$('code').focus();});
-document.addEventListener('visibilitychange',()=>{
-  clearTimeout(timer);
-  if (!document.hidden && token) refresh();
-});
-window.addEventListener('pagehide',lockView);
-window.addEventListener('online',()=>{if(token) refresh();});
+document.addEventListener('visibilitychange',()=>{clearTimeout(timer);if (!document.hidden) refresh();});
+window.addEventListener('online',refresh);
+window.addEventListener('pageshow',e=>{if(e.persisted) refresh();});
+refresh();
 })();</script></body></html>
