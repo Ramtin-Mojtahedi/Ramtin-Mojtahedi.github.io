@@ -5,7 +5,6 @@
 .chart-grid .scroll-list{height:calc(var(--chart-header-height) + var(--visible-chart-rows, 3) * var(--chart-row-height))}
 .chart-table thead tr{height:var(--chart-header-height)}
 .chart-table .shift-count-header{white-space:normal;line-height:1.08}
-.shift-count-header span{white-space:nowrap}
 .shift-definition{grid-column:1/-1;margin:0;color:#526577;font-size:.83rem;line-height:1.35}
 .chart-table tbody tr{height:var(--chart-row-height)}
 .chart-table th:first-child{width:42%}
@@ -75,6 +74,9 @@ main{padding-top:10px}
   .shift-card{padding-block:3px}
   .shift-card-top{align-items:center}
 }
+@media(max-width:390px){
+  .kpis{grid-template-columns:minmax(0,1.3fr) minmax(0,.78fr) minmax(0,1fr)}
+}
 @media(max-width:360px){
   .chart-table th:first-child{width:50%}
   .chart-table th,.chart-table td{padding-inline:5px}
@@ -91,12 +93,12 @@ main{padding-top:10px}
 }
 </style></head><body><header><div class="header-inner"><span class="brand" id="brand" aria-label="Polyten"><img id="brandLogo" src="logo.png" alt="Polyten"><span class="brand-fallback" aria-hidden="true">polyten</span></span></div></header><main><section class="attendance-filters" aria-label="Attendance filters"><h1>Weekly attendance</h1>
 <button id="mobileFiltersToggle" class="button mobile-filter-toggle" type="button" aria-expanded="false" aria-controls="filterFields" data-count="0">Filters <span id="mobileFilterCount" class="mobile-filter-count" aria-hidden="true">0</span></button>
-<div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">First name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi" role="group" aria-labelledby="shiftCountLabel" aria-describedby="shiftDefinition"><span class="kpi-label" id="shiftCountLabel">Number of shifts</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average shift hours</span><strong class="kpi-value" id="averageHours">—</strong></div><p id="shiftDefinition" class="shift-definition">Each shift is one recorded work period for one employee. Daily totals include everyone in the current view.</p></section><div class="chart-grid" id="attendanceCharts">
+<div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">First name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi" role="group" aria-labelledby="shiftCountLabel" aria-describedby="shiftDefinition"><span class="kpi-label" id="shiftCountLabel">Time entries</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average hours per entry</span><strong class="kpi-value" id="averageHours">—</strong></div><p id="shiftDefinition" class="shift-definition">Each time entry records when one employee started and finished work. Daily totals include everyone in the current view.</p></section><div class="chart-grid" id="attendanceCharts">
   <section class="panel" aria-labelledby="peopleHeading">
     <div class="panel-head"><h2 id="peopleHeading">Hours by person</h2><span class="panel-count" id="peopleCount"></span></div>
     <div id="peopleScroll" class="scroll-list" role="region" aria-labelledby="peopleHeading" tabindex="-1">
     <table class="chart-table" aria-label="Hours by person">
-      <thead><tr><th scope="col">Employee</th><th class="number shift-count-header" scope="col">Number <span>of shifts</span></th><th scope="col" class="number">Hours</th></tr></thead>
+      <thead><tr><th scope="col">Employee</th><th class="number shift-count-header" scope="col">Time entries</th><th scope="col" class="number">Hours</th></tr></thead>
       <tbody id="peopleBody"></tbody>
     </table>
     </div>
@@ -105,12 +107,12 @@ main{padding-top:10px}
     <div class="panel-head"><h2 id="dayHeading">Hours by day</h2><span class="panel-count" id="dayCount"></span></div>
     <div id="dayScroll" class="scroll-list" role="region" aria-labelledby="dayHeading" tabindex="-1">
     <table class="chart-table" aria-label="Hours by day">
-      <thead><tr><th scope="col">Date</th><th class="number shift-count-header" scope="col">Number <span>of shifts</span></th><th class="number" scope="col">Hours</th></tr></thead>
+      <thead><tr><th scope="col">Date</th><th class="number shift-count-header" scope="col">Time entries</th><th class="number" scope="col">Hours</th></tr></thead>
       <tbody id="daysBody"></tbody>
     </table>
     </div>
   </section>
-</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Shift details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><div class="detail-desktop scroll-list" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Shift details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
+</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Time entry details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><div class="detail-desktop scroll-list" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Time entry details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
 // BEGIN POLYTEN SAMPLE SHIFTS
 function polytenSampleShifts() {
   const employees = [
@@ -178,7 +180,7 @@ const nameLink=r=>`<button type="button" class="name-link" data-person="${esc(r.
 function renderCharts(people, valid) {
   const peopleHours = people.filter(person => person.shifts > 0).sort((a, b) => b.minutes - a.minutes || a.name.localeCompare(b.name));
   const peakPerson = peopleHours.reduce((peak, person) => Math.max(peak, person.minutes), 0);
-  const empty = '<tr><td colspan="3" class="empty">No validated shifts match these filters.</td></tr>';
+  const empty = '<tr><td colspan="3" class="empty">No validated time entries match these filters.</td></tr>';
   $('peopleCount').textContent = peopleHours.length + (peopleHours.length === 1 ? ' person' : ' people');
   $('peopleBody').innerHTML = peopleHours.map(person => `<tr><td>${nameLink(person)}</td><td class="number">${person.shifts}</td><td class="number">${chartValue(person.minutes, peakPerson)}</td></tr>`).join('') || empty;
 
@@ -213,9 +215,9 @@ function updateScrollFocus() {
     region.tabIndex = scrolls ? 0 : -1;
   }
 }
-function render(){options();updateMobileFilterCount();const rows=selected(),valid=rows.filter(ready),minutes=valid.reduce((n,r)=>n+r.minutes,0);$('totalHours').textContent=number.format(minutes/60);$('shiftCount').textContent=number.format(valid.length);$('averageHours').textContent=valid.length?number.format(minutes/60/valid.length):'—';$('detailCount').textContent=`${rows.length} ${rows.length===1?'record':'records'}`;const email=state.personEmail,person=sample.find(r=>r.email===email);$('activeFilter').innerHTML=email?`<span class="chip-prefix">Viewing </span><span class="chip"><span class="chip-name">${esc(person?displayName(person):email)}</span> <button type="button" id="clearPerson" aria-label="Clear person filter">×</button></span>`:'';const groups=new Map();for(const r of rows){if(!groups.has(r.email))groups.set(r.email,{name:r.name,email:r.email,shifts:0,minutes:0});const g=groups.get(r.email);if(ready(r)){g.shifts++;g.minutes+=r.minutes}}const people=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));renderCharts(people, valid);
-$('detailsBody').innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(dateLabel(r.date))}</td><td>${nameLink(r)}</td><td>${esc(r.start)}</td><td>${esc(r.finish)}</td><td class="number">${ready(r) ? number.format(r.minutes/60) : '—'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No shifts match these filters.</td></tr>';
-$('detailsMobile').innerHTML = rows.length ? rows.map(r => `<article class="shift-card"><div class="shift-card-top"><div>${nameLink(r)}</div><div class="shift-card-hours">${ready(r) ? number.format(r.minutes/60)+' h' : '—'}</div></div><div class="shift-card-date">${esc(dateLabel(r.date))}</div><div class="shift-card-time">${esc(r.start)}–${esc(r.finish)}</div></article>`).join('') : '<div class="empty">No shifts match these filters.</div>';
+function render(){options();updateMobileFilterCount();const rows=selected(),valid=rows.filter(ready),minutes=valid.reduce((n,r)=>n+r.minutes,0);$('totalHours').textContent=number.format(minutes/60);$('shiftCount').textContent=number.format(valid.length);$('averageHours').textContent=valid.length?number.format(minutes/60/valid.length):'—';$('detailCount').textContent=`${rows.length} ${rows.length===1?'entry':'entries'}`;const email=state.personEmail,person=sample.find(r=>r.email===email);$('activeFilter').innerHTML=email?`<span class="chip-prefix">Viewing </span><span class="chip"><span class="chip-name">${esc(person?displayName(person):email)}</span> <button type="button" id="clearPerson" aria-label="Clear person filter">×</button></span>`:'';const groups=new Map();for(const r of rows){if(!groups.has(r.email))groups.set(r.email,{name:r.name,email:r.email,shifts:0,minutes:0});const g=groups.get(r.email);if(ready(r)){g.shifts++;g.minutes+=r.minutes}}const people=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));renderCharts(people, valid);
+$('detailsBody').innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(dateLabel(r.date))}</td><td>${nameLink(r)}</td><td>${esc(r.start)}</td><td>${esc(r.finish)}</td><td class="number">${ready(r) ? number.format(r.minutes/60) : '—'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No time entries match these filters.</td></tr>';
+$('detailsMobile').innerHTML = rows.length ? rows.map(r => `<article class="shift-card"><div class="shift-card-top"><div>${nameLink(r)}</div><div class="shift-card-hours">${ready(r) ? number.format(r.minutes/60)+' h' : '—'}</div></div><div class="shift-card-date">${esc(dateLabel(r.date))}</div><div class="shift-card-time">${esc(r.start)}–${esc(r.finish)}</div></article>`).join('') : '<div class="empty">No time entries match these filters.</div>';
 $('download').disabled=!rows.length;
 $('shiftScroll').classList.toggle('long-list', rows.length > 10);
 $('detailsMobile').classList.toggle('long-list', rows.length > 10);
