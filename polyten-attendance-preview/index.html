@@ -1,20 +1,27 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><title>Polyten | Weekly attendance</title><style>:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#213448;background:#f6f8fa;font-size:16px}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;line-height:1.48}button,input,select{font:inherit}button,select,input{-webkit-tap-highlight-color:transparent}:focus-visible{outline:3px solid #8bc3ea;outline-offset:2px}header{background:#fff;border-bottom:1px solid #e9edf0}.header-inner{max-width:1160px;min-height:56px;margin:auto;padding:6px 24px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:inline-flex;align-items:center;min-width:0;color:#161b20}.brand img{display:block;width:127px;height:40px;max-width:100%;object-fit:contain;object-position:left center}.brand-fallback{display:none;font-size:1.85rem;letter-spacing:-.055em;font-weight:500}.brand-fallback:before{content:"";display:inline-block;width:.73em;height:.73em;margin-right:.19em;border-radius:38%;vertical-align:-.04em;background:conic-gradient(#75519a,#d196bd,#82b5d1,#9dc46c,#75519a)}.brand.logo-failed img{display:none}.brand.logo-failed .brand-fallback{display:inline}.tag{border:1px solid #d6e4ed;border-radius:100px;padding:7px 12px;color:#35516a;background:#eef5f9;font-size:.84rem;font-weight:700;white-space:nowrap}main{max-width:1160px;margin:auto;padding:16px 24px 30px}h1{font-size:clamp(1.95rem,3.1vw,2.45rem);line-height:1.13;letter-spacing:-.035em;margin:0}h2{font-size:1.27rem;letter-spacing:-.015em;margin:0}.intro{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}.intro p{margin:0;color:#5c6d7c;max-width:720px}.notice{border:1px solid #d5e2eb;border-radius:8px;padding:13px 16px;background:#eef5f9;color:#38566d;margin-bottom:16px;font-size:.93rem}.controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-bottom:8px}.field{display:block;min-width:0}.field label{display:block;font-size:.93rem;font-weight:700;margin-bottom:3px}.field select,.field input{display:block;appearance:none;width:100%;height:45px;border:1px solid #ccd5dc;border-radius:6px;background:#fff;color:#2f3f4b;padding:0 13px;min-width:0}.field select{padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1.3 5 5 5-5' fill='none' stroke='%233b5367' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}.field select:hover,.field input:hover{border-color:#8da7b9}.actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;margin:0 0 8px}.switch{display:inline-flex;align-items:center;gap:9px;margin-right:auto;min-height:44px;font-size:.94rem;font-weight:600;cursor:pointer}.switch input{width:18px;height:18px;accent-color:#2f6d95}.button{border:1px solid #cbd7df;border-radius:8px;background:#fff;color:#234259;min-height:44px;padding:9px 15px;font-weight:700;cursor:pointer;white-space:nowrap}.button:hover{background:#f1f6f9}.button-primary{background:#2f6d95;border-color:#2f6d95;color:#fff}.button-primary:hover{background:#225577}.button:disabled{opacity:.55;cursor:not-allowed}.updated{color:#5c6d7c;font-size:.86rem;margin:0 0 14px}.chipbar{min-height:0;color:#38566d;font-size:.93rem;margin-bottom:8px}.chipbar:empty{display:none}.chip{display:inline-flex;align-items:center;gap:7px;border-radius:100px;padding:5px 10px;background:#e7f0f6;color:#264f6c;font-weight:700}.chip button{border:0;background:transparent;color:inherit;cursor:pointer;font-size:1.1rem;line-height:1}.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.kpi{min-width:0;min-height:76px;background:#fff;border:1px solid #e0e5e9;border-radius:9px;padding:10px 14px;box-shadow:0 8px 26px rgba(21,42,58,.045)}.kpi-label{display:block;font-size:.98rem;font-weight:700;margin-bottom:3px}.kpi-value{display:block;font-size:clamp(1.85rem,4vw,2.25rem);font-weight:750;line-height:1.1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.kpi-sub{font-size:.8rem;color:#5c6d7c;margin-top:5px}.panel{min-width:0;background:#fff;border:1px solid #e0e5e9;border-radius:9px;box-shadow:0 8px 26px rgba(21,42,58,.045);padding:12px 14px;margin-bottom:10px}.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}.panel-count{font-size:.85rem;color:#5c6d7c}table{border-collapse:collapse;width:100%;text-align:left}th{font-size:.88rem;color:#526577;white-space:nowrap}th,td{padding:7px 8px;border-bottom:1px solid #e9edf0;vertical-align:middle}tbody tr:last-child td{border-bottom:0}.number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.name-link{display:inline-block;max-width:100%;border:0;background:transparent;padding:3px 0;color:#265d80;text-align:left;text-decoration:underline;text-underline-offset:3px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}.name-link:hover{color:#163e5b}.subline{display:block;color:#5c6d7c;font-size:.78rem;overflow-wrap:anywhere}.badge{display:inline-block;border-radius:100px;padding:3px 8px;font-size:.76rem;font-weight:700;white-space:nowrap}.badge-test{background:#eee7f6;color:#5e3d7d}.badge-review{background:#fff0d7;color:#8a5517}.review-note{display:block;color:#86571f;margin-top:4px;font-size:.78rem}.empty{padding:25px 8px;color:#5c6d7c}.detail-mobile{display:none}.footnote{font-size:.86rem;color:#5c6d7c;margin:3px 0 0}.shift-card{padding:6px 0;border-bottom:1px solid #e9edf0}.shift-card:last-child{border-bottom:0}.shift-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.shift-card-top>div:first-child{min-width:0;overflow-wrap:anywhere}.shift-card-date{display:inline-block;color:#5c6d7c;font-size:.85rem}.shift-card-time{display:inline-block;color:#405569;font-size:.9rem;margin-inline-start:.75rem}.shift-card-hours{font-weight:750;font-variant-numeric:tabular-nums;white-space:nowrap}@media(min-width:980px){.controls{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:760px){.header-inner{min-height:50px;padding:5px 17px}.brand img{width:120px;height:36px}main{padding:14px 17px 28px}.intro{flex-direction:column;gap:10px}.controls{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.controls .field:nth-child(-n+3){grid-column:span 2}.kpi{min-height:74px;padding:10px 12px}.panel{padding:12px}.detail-desktop{display:none}.detail-mobile{display:block}}@media(min-width:380px) and (max-width:760px){.controls .field:nth-child(-n+2){grid-column:span 1}.controls .field:nth-child(3){grid-column:span 2}}@media(max-width:480px){.header-inner{padding:5px 13px}.brand img{width:110px;height:34px}.brand-fallback{font-size:1.45rem}.tag{font-size:.75rem;padding:6px 9px}main{padding:12px 13px 24px}h1{font-size:1.85rem}.controls{gap:12px 10px}.field label{font-size:.88rem}.field select,.field input{padding-left:10px;padding-right:9px}.field select{padding-right:30px;background-position:right 10px center}.kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.kpi{min-height:72px;padding:9px}.kpi.featured{grid-column:span 2;min-height:72px}.kpi-label{font-size:.88rem}.kpi-value{font-size:1.75rem}.featured .kpi-value{font-size:2.2rem}.kpi-sub{font-size:.75rem}.actions{gap:6px 9px}.actions .button{padding-inline:10px;font-size:.88rem}.switch{width:100%}.panel{padding:11px 10px}th,td{padding:6px 5px;font-size:.88rem}.mobile-hide{display:none}}
 .chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;--chart-header-height:2.5rem;--chart-row-height:2.5rem}
-.scroll-list.long-list,.chart-grid .scroll-list{max-height:min(52vh,24rem);overflow-y:auto;scrollbar-width:thin;scrollbar-color:#aabac5 transparent}
-.scroll-list.long-list thead th,.chart-grid thead th{position:sticky;top:0;z-index:1;background:#fff;box-shadow:inset 0 -1px #d9e2e8}
-.chart-grid .scroll-list{height:calc(var(--chart-header-height) + var(--visible-chart-rows, 3) * var(--chart-row-height))}
+:where(.record-table){display:block}
+.record-table thead,.record-table tbody{display:block;scrollbar-gutter:stable;scrollbar-width:thin}
+.record-table thead{overflow:hidden;background:#fff;box-shadow:inset 0 -1px #d9e2e8}
+.record-table tr{display:table;table-layout:fixed;width:100%}
+.record-table tbody,.scroll-list.long-list{overflow-y:auto;scrollbar-width:thin;scrollbar-color:#aabac5 transparent}
+.scroll-list.long-list{max-height:min(52vh,24rem)}
+.chart-grid .scroll-list{height:calc(var(--visible-chart-rows, 3) * var(--chart-row-height));max-height:max(var(--chart-row-height),calc(min(52vh,24rem) - var(--chart-header-height)))}
+#shiftScroll tr>:first-child{width:22%}
+#shiftScroll tr>:nth-child(2){width:30%}
 .chart-table thead tr{height:var(--chart-header-height)}
 .chart-table .shift-count-header{white-space:normal;line-height:1.08}
 .shift-definition{grid-column:1/-1;margin:0;color:#526577;font-size:.83rem;line-height:1.35}
 .chart-table tbody tr{height:var(--chart-row-height)}
-.chart-table th:first-child{width:42%}
-.chart-table td:last-child{width:32%;padding-left:12px}
+.chart-table td.empty{padding-block:2px;font-size:.88rem;line-height:1.2}
+.chart-table tr>:first-child{width:42%}
+.chart-table tr>:last-child{width:32%;padding-left:12px}
 .chart-value{display:flex;align-items:center;gap:8px;justify-content:flex-end}
 .chart-track{display:block;flex:1;height:8px;border-radius:4px;background:#e4edf1;min-width:20px;overflow:hidden}
 .chart-fill{display:block;height:100%;background:#327294;border-radius:4px}
 .day-bars .chart-fill{background:#397a70}
 .hours-label{display:inline-block;min-width:3.4ch}
-@media(max-width:760px){.chart-grid{grid-template-columns:1fr;gap:0}.chart-table th:first-child{width:43%}}
+@media(max-width:760px){.chart-grid{grid-template-columns:1fr;gap:0}.chart-table tr>:first-child{width:43%}}
 .name-link{touch-action:manipulation}
 .header-inner{min-height:46px;padding-block:3px}
 .brand img{width:116px;height:35px}
@@ -57,7 +64,7 @@ main{padding-top:10px}
   .detail-desktop{display:none}
   .detail-mobile{display:block}
   .chart-grid{grid-template-columns:1fr;gap:0;--chart-row-height:2.8125rem}
-  .chart-table th:first-child{width:43%}
+  .chart-table tr>:first-child{width:43%}
   .header-inner{min-height:40px;padding:3px 12px}
   .brand img{width:105px;height:32px}
   main{padding:7px 11px 18px}
@@ -78,9 +85,9 @@ main{padding-top:10px}
   .kpis{grid-template-columns:minmax(0,1.3fr) minmax(0,.78fr) minmax(0,1fr)}
 }
 @media(max-width:360px){
-  .chart-table th:first-child{width:50%}
+  .chart-table tr>:first-child{width:50%}
   .chart-table th,.chart-table td{padding-inline:5px}
-  .chart-table td:last-child{width:31%;padding-left:5px}
+  .chart-table tr>:last-child{width:31%;padding-left:5px}
 }
 @media(max-width:490px){
   .attendance-filters{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:4px 6px}
@@ -96,23 +103,19 @@ main{padding-top:10px}
 <div class="controls" id="filterFields"><div class="field"><label for="week">Week</label><select id="week"></select></div><div class="field"><label for="person">First name</label><select id="person"></select></div><div class="field"><label for="email">Email address</label><select id="email"></select></div><div class="field"><label for="dateFrom">From date</label><input type="date" id="dateFrom"></div><div class="field"><label for="dateTo">To date</label><input type="date" id="dateTo"></div></div><div class="actions"><button class="button" id="resetFilters" type="button">Clear filters</button><button class="button button-primary" id="download" type="button">Download Excel</button></div><div class="chipbar" id="activeFilter" aria-live="polite"></div></section><section class="kpis" aria-label="Attendance summary"><div class="kpi featured"><span class="kpi-label">Hours worked</span><strong class="kpi-value" id="totalHours">—</strong></div><div class="kpi" role="group" aria-labelledby="shiftCountLabel" aria-describedby="shiftDefinition"><span class="kpi-label" id="shiftCountLabel">Time entries</span><strong class="kpi-value" id="shiftCount">—</strong></div><div class="kpi"><span class="kpi-label">Average hours per entry</span><strong class="kpi-value" id="averageHours">—</strong></div><p id="shiftDefinition" class="shift-definition">Each time entry records when one employee started and finished work. Daily totals include everyone in the current view.</p></section><div class="chart-grid" id="attendanceCharts">
   <section class="panel" aria-labelledby="peopleHeading">
     <div class="panel-head"><h2 id="peopleHeading">Hours by person</h2><span class="panel-count" id="peopleCount"></span></div>
-    <div id="peopleScroll" class="scroll-list" role="region" aria-labelledby="peopleHeading" tabindex="-1">
-    <table class="chart-table" aria-label="Hours by person">
-      <thead><tr><th scope="col">Employee</th><th class="number shift-count-header" scope="col">Time entries</th><th scope="col" class="number">Hours</th></tr></thead>
-      <tbody id="peopleBody"></tbody>
+    <table id="peopleScroll" class="chart-table record-table" role="table" aria-label="Hours by person">
+      <thead role="rowgroup"><tr role="row"><th id="peopleEmployee" scope="col">Employee</th><th id="peopleEntries" class="number shift-count-header" scope="col">Time entries</th><th id="peopleHours" class="number" scope="col">Hours</th></tr></thead>
+      <tbody id="peopleBody" class="scroll-list" role="rowgroup" tabindex="-1"></tbody>
     </table>
-    </div>
   </section>
   <section class="panel" aria-labelledby="dayHeading">
     <div class="panel-head"><h2 id="dayHeading">Hours by day</h2><span class="panel-count" id="dayCount"></span></div>
-    <div id="dayScroll" class="scroll-list" role="region" aria-labelledby="dayHeading" tabindex="-1">
-    <table class="chart-table" aria-label="Hours by day">
-      <thead><tr><th scope="col">Date</th><th class="number shift-count-header" scope="col">Time entries</th><th class="number" scope="col">Hours</th></tr></thead>
-      <tbody id="daysBody"></tbody>
+    <table id="dayScroll" class="chart-table record-table" role="table" aria-label="Hours by day">
+      <thead role="rowgroup"><tr role="row"><th id="dayDate" scope="col">Date</th><th id="dayEntries" class="number shift-count-header" scope="col">Time entries</th><th id="dayHours" class="number" scope="col">Hours</th></tr></thead>
+      <tbody id="daysBody" class="scroll-list" role="rowgroup" tabindex="-1"></tbody>
     </table>
-    </div>
   </section>
-</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Time entry details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><div class="detail-desktop scroll-list" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Time entry details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
+</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Time entry details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><table id="shiftScroll" class="record-table detail-desktop" role="table" aria-label="Time entry details"><thead role="rowgroup"><tr role="row"><th id="detailDate" scope="col">Date</th><th id="detailEmployee" scope="col">Employee</th><th id="detailStart" scope="col">Start</th><th id="detailFinish" scope="col">Finish</th><th id="detailHours" class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody" class="scroll-list" role="rowgroup" tabindex="-1"></tbody></table><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
 // BEGIN POLYTEN SAMPLE SHIFTS
 function polytenSampleShifts() {
   const employees = [
@@ -182,7 +185,7 @@ function renderCharts(people, valid) {
   const peakPerson = peopleHours.reduce((peak, person) => Math.max(peak, person.minutes), 0);
   const empty = '<tr><td colspan="3" class="empty">No validated time entries match these filters.</td></tr>';
   $('peopleCount').textContent = peopleHours.length + (peopleHours.length === 1 ? ' person' : ' people');
-  $('peopleBody').innerHTML = peopleHours.map(person => `<tr><td>${nameLink(person)}</td><td class="number">${person.shifts}</td><td class="number">${chartValue(person.minutes, peakPerson)}</td></tr>`).join('') || empty;
+  $('peopleBody').innerHTML = peopleHours.map(person => `<tr role="row"><td headers="peopleEmployee">${nameLink(person)}</td><td headers="peopleEntries" class="number">${person.shifts}</td><td headers="peopleHours" class="number">${chartValue(person.minutes, peakPerson)}</td></tr>`).join('') || empty;
 
   const days = new Map();
   for (const shift of valid) {
@@ -195,10 +198,10 @@ function renderCharts(people, valid) {
   const peakDay = dates.reduce((peak, day) => Math.max(peak, day.minutes), 0);
   const visibleRows = Math.max(1, Math.min(4, peopleHours.length, dates.length));
   $('attendanceCharts').style.setProperty('--visible-chart-rows', String(visibleRows));
-  $('peopleScroll').classList.toggle('long-list', peopleHours.length > visibleRows);
-  $('dayScroll').classList.toggle('long-list', dates.length > visibleRows);
+  $('peopleBody').classList.toggle('long-list', peopleHours.length > visibleRows);
+  $('daysBody').classList.toggle('long-list', dates.length > visibleRows);
   $('dayCount').textContent = dates.length + (dates.length === 1 ? ' day' : ' days');
-  $('daysBody').innerHTML = dates.map(day => `<tr><td>${esc(dateLabel(day.date))}</td><td class="number">${day.shifts}</td><td class="number">${chartValue(day.minutes, peakDay, true)}</td></tr>`).join('') || empty;
+  $('daysBody').innerHTML = dates.map(day => `<tr role="row"><td headers="dayDate">${esc(dateLabel(day.date))}</td><td headers="dayEntries" class="number">${day.shifts}</td><td headers="dayHours" class="number">${chartValue(day.minutes, peakDay, true)}</td></tr>`).join('') || empty;
 }
 
 function updateMobileFilterCount() {
@@ -208,18 +211,19 @@ function updateMobileFilterCount() {
   toggle.setAttribute('aria-label', count ? 'Filters, ' + count + ' active' : 'Filters');
   $('mobileFilterCount').textContent = String(count);
 }
-const listRegions = ['peopleScroll','dayScroll','shiftScroll','detailsMobile'].map(id => $(id));
+const listRegions = ['peopleBody','daysBody','detailsBody','detailsMobile'].map(id => $(id));
 function updateScrollFocus() {
   for (const region of listRegions) {
-    const scrolls = region.clientHeight > 0 && region.scrollHeight > region.clientHeight + 1;
+    const inClosedDetails = (region.id === 'detailsBody' || region.id === 'detailsMobile') && !$('shiftDetails').open;
+    const scrolls = !inClosedDetails && region.clientHeight > 0 && region.scrollHeight > region.clientHeight + 1;
     region.tabIndex = scrolls ? 0 : -1;
   }
 }
 function render(){options();updateMobileFilterCount();const rows=selected(),valid=rows.filter(ready),minutes=valid.reduce((n,r)=>n+r.minutes,0);$('totalHours').textContent=number.format(minutes/60);$('shiftCount').textContent=number.format(valid.length);$('averageHours').textContent=valid.length?number.format(minutes/60/valid.length):'—';$('detailCount').textContent=`${rows.length} ${rows.length===1?'entry':'entries'}`;const email=state.personEmail,person=sample.find(r=>r.email===email);$('activeFilter').innerHTML=email?`<span class="chip-prefix">Viewing </span><span class="chip"><span class="chip-name">${esc(person?displayName(person):email)}</span> <button type="button" id="clearPerson" aria-label="Clear person filter">×</button></span>`:'';const groups=new Map();for(const r of rows){if(!groups.has(r.email))groups.set(r.email,{name:r.name,email:r.email,shifts:0,minutes:0});const g=groups.get(r.email);if(ready(r)){g.shifts++;g.minutes+=r.minutes}}const people=[...groups.values()].sort((a,b)=>a.name.localeCompare(b.name));renderCharts(people, valid);
-$('detailsBody').innerHTML = rows.length ? rows.map(r => `<tr><td>${esc(dateLabel(r.date))}</td><td>${nameLink(r)}</td><td>${esc(r.start)}</td><td>${esc(r.finish)}</td><td class="number">${ready(r) ? number.format(r.minutes/60) : '—'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No time entries match these filters.</td></tr>';
+$('detailsBody').innerHTML = rows.length ? rows.map(r => `<tr role="row"><td headers="detailDate">${esc(dateLabel(r.date))}</td><td headers="detailEmployee">${nameLink(r)}</td><td headers="detailStart">${esc(r.start)}</td><td headers="detailFinish">${esc(r.finish)}</td><td headers="detailHours" class="number">${ready(r) ? number.format(r.minutes/60) : '—'}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No time entries match these filters.</td></tr>';
 $('detailsMobile').innerHTML = rows.length ? rows.map(r => `<article class="shift-card"><div class="shift-card-top"><div>${nameLink(r)}</div><div class="shift-card-hours">${ready(r) ? number.format(r.minutes/60)+' h' : '—'}</div></div><div class="shift-card-date">${esc(dateLabel(r.date))}</div><div class="shift-card-time">${esc(r.start)}–${esc(r.finish)}</div></article>`).join('') : '<div class="empty">No time entries match these filters.</div>';
 $('download').disabled=!rows.length;
-$('shiftScroll').classList.toggle('long-list', rows.length > 10);
+$('detailsBody').classList.toggle('long-list', rows.length > 10);
 $('detailsMobile').classList.toggle('long-list', rows.length > 10);
 updateScrollFocus();
 }
