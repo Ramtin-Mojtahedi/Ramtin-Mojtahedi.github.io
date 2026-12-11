@@ -101,7 +101,53 @@ main{padding-top:10px}
     </table>
     </div>
   </section>
-</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Shift details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><div class="detail-desktop scroll-list" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Shift details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);const sample=[{date:'2026-12-01',name:'Nika Farzan',email:'nika.farzan@example.com',start:'09:00',finish:'17:00',minutes:480,type:'Sample',status:'Ready',review:''},{date:'2026-12-02',name:'Nika Farzan',email:'nika.farzan@example.com',start:'09:30',finish:'17:00',minutes:450,type:'Sample',status:'Ready',review:''},{date:'2026-12-02',name:'Arman Navidi',email:'arman.navidi@example.com',start:'10:00',finish:'16:00',minutes:360,type:'Sample',status:'Ready',review:''},{date:'2026-12-08',name:'Darya Mehran',email:'darya.mehran@example.com',start:'08:30',finish:'17:00',minutes:510,type:'Sample',status:'Ready',review:''}];const state={week:'all',personEmail:'',email:'',dateFrom:'',dateTo:''};const number=new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const monday=iso=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)};const dateLabel=iso=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(iso+'T12:00:00Z'));const weekLabel=iso=>{const d=new Date(iso+'T12:00:00Z'),end=new Date(d);end.setUTCDate(end.getUTCDate()+6);const fmt=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});return `${fmt.format(d)} – ${fmt.format(end)}, ${end.getUTCFullYear()}`};const ready=r=>r.status==='Ready'&&Number.isFinite(r.minutes);function source(){return sample}function selected(){return source().filter(r=>(state.week==='all'||monday(r.date)===state.week)&&(!state.personEmail||r.email===state.personEmail)&&(!state.email||r.email===state.email)&&(!state.dateFrom||r.date>=state.dateFrom)&&(!state.dateTo||r.date<=state.dateTo)).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start))}function fillSelect(id,items,allLabel,current){const el=$(id);el.replaceChildren(new Option(allLabel,id==='week'?'all':''));for(const [value,label] of items)el.add(new Option(label,value));el.value=[...el.options].some(x=>x.value===current)?current:el.options[0].value;return el.value}function options(){const data=source();state.week=fillSelect('week',[...new Set(data.map(r=>monday(r.date)))].sort().reverse().map(w=>[w,weekLabel(w)]),'All weeks',state.week);const people=[...new Map(data.map(r=>[r.email,displayName(r)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));state.personEmail=fillSelect('person',people,'All employees',state.personEmail);state.email=fillSelect('email',people.map(([email])=>[email,email]).sort(),'All addresses',state.email);$('dateFrom').value=state.dateFrom;$('dateTo').value=state.dateTo}const firstName = name => String(name ?? '').trim().split(/\s+/u)[0];
+</div><details class="panel shift-disclosure" id="shiftDetails"><summary><h2 class="panel-head"><span id="detailsHeading">Shift details</span><span class="panel-count" id="detailCount"></span></h2></summary><div class="shift-content"><div class="detail-desktop scroll-list" id="shiftScroll" role="region" aria-labelledby="detailsHeading" tabindex="-1"><table aria-label="Shift details"><thead><tr><th scope="col">Date</th><th scope="col">Employee</th><th scope="col">Start</th><th scope="col">Finish</th><th class="number" scope="col">Hours</th></tr></thead><tbody id="detailsBody"></tbody></table></div><div class="detail-mobile scroll-list" id="detailsMobile" role="region" aria-labelledby="detailsHeading" tabindex="-1"></div></div></details></main><script>(()=>{'use strict';const $=id=>document.getElementById(id);
+// BEGIN POLYTEN SAMPLE SHIFTS
+function polytenSampleShifts() {
+  const employees = [
+    {name:'Nika Farzan', email:'nika.farzan@example.com', startMinutes:465},
+    {name:'Arman Navidi', email:'arman.navidi@example.com', startMinutes:540},
+    {name:'Darya Mehran', email:'darya.mehran@example.com', startMinutes:495}
+  ];
+  const startOffsets = [0, 15, -15, 30, 0, -30, 15, 0, -15];
+  const weekdayLengths = [480, 450, 495, 465, 510, 435, 480, 420];
+  const weekendLengths = [360, 390, 420, 375, 450, 405, 435];
+  const firstDay = Date.UTC(2026, 7, 1);
+  const end = Date.UTC(2026, 11, 1);
+  const dayMs = 86400000;
+  const records = [];
+  function clock(minutes) {
+    return String(Math.floor(minutes / 60)).padStart(2, '0') + ':' +
+      String(minutes % 60).padStart(2, '0');
+  }
+  for (let time = firstDay; time < end; time += dayMs) {
+    const date = new Date(time);
+    const day = (time - firstDay) / dayMs;
+    const weekday = date.getUTCDay();
+    const week = Math.floor((day + 5) / 7);
+    const weekend = weekday === 0 || weekday === 6;
+    const lengths = weekend ? weekendLengths : weekdayLengths;
+    // Rotate four working days and two days off, with lighter Sundays and occasional full Fridays.
+    let staffedPhases = 4;
+    if (weekday === 0 && week % 2 === 0) staffedPhases = 2;
+    if (weekday === 5 && week % 3 === 1) staffedPhases = 6;
+    for (let person = 0; person < employees.length; person++) {
+      if ((day + 2 * person) % 6 >= staffedPhases) continue;
+      const employee = employees[person];
+      const start = employee.startMinutes + (weekend ? 60 : 0) +
+        startOffsets[(day + week + person * 2) % startOffsets.length];
+      const minutes = lengths[(day * 3 + week + person) % lengths.length];
+      records.push({
+        date:date.toISOString().slice(0, 10), name:employee.name, email:employee.email,
+        start:clock(start), finish:clock(start + minutes), minutes:minutes,
+        type:'Sample', status:'Ready', review:''
+      });
+    }
+  }
+  return records;
+}
+// END POLYTEN SAMPLE SHIFTS
+const sample=polytenSampleShifts();const state={week:'all',personEmail:'',email:'',dateFrom:'',dateTo:''};const number=new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const monday=iso=>{const d=new Date(iso+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));return d.toISOString().slice(0,10)};const dateLabel=iso=>new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(iso+'T12:00:00Z'));const weekLabel=iso=>{const d=new Date(iso+'T12:00:00Z'),end=new Date(d);end.setUTCDate(end.getUTCDate()+6);const fmt=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',timeZone:'UTC'});return `${fmt.format(d)} – ${fmt.format(end)}, ${end.getUTCFullYear()}`};const ready=r=>r.status==='Ready'&&Number.isFinite(r.minutes);function source(){return sample}function selected(){return source().filter(r=>(state.week==='all'||monday(r.date)===state.week)&&(!state.personEmail||r.email===state.personEmail)&&(!state.email||r.email===state.email)&&(!state.dateFrom||r.date>=state.dateFrom)&&(!state.dateTo||r.date<=state.dateTo)).sort((a,b)=>b.date.localeCompare(a.date)||b.start.localeCompare(a.start))}function fillSelect(id,items,allLabel,current){const el=$(id);el.replaceChildren(new Option(allLabel,id==='week'?'all':''));for(const [value,label] of items)el.add(new Option(label,value));el.value=[...el.options].some(x=>x.value===current)?current:el.options[0].value;return el.value}function options(){const data=source();state.week=fillSelect('week',[...new Set(data.map(r=>monday(r.date)))].sort().reverse().map(w=>[w,weekLabel(w)]),'All weeks',state.week);const people=[...new Map(data.map(r=>[r.email,displayName(r)])).entries()].sort((a,b)=>a[1].localeCompare(b[1]));state.personEmail=fillSelect('person',people,'All employees',state.personEmail);state.email=fillSelect('email',people.map(([email])=>[email,email]).sort(),'All addresses',state.email);$('dateFrom').value=state.dateFrom;$('dateTo').value=state.dateTo}const firstName = name => String(name ?? '').trim().split(/\s+/u)[0];
 const duplicateNames = new Set();
 const firstEmail = new Map();
 for (const employee of sample) {
