@@ -279,12 +279,20 @@ function timesheetRelationships_(entries) {
       stem + kind + '" Target="' + path + '"/>').join('') + '</Relationships>';
 }
 
-function timesheetDrawing_() {
+function timesheetDrawing_(singleBlock) {
+  // One B:F block is narrower than the original seven-employee letterhead.
+  const emuPerPixel = 9525;
+  const width = singleBlock ? 424 * emuPerPixel : 6115050;
+  const height = singleBlock ? Math.round(width * 122 / 800) : 968375;
+  const left = singleBlock ? 20 * emuPerPixel : 285751;
+  const row = singleBlock ? 2 : 1;
+  const top = singleBlock ? 7 * emuPerPixel : 85725;
   return '<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" ' +
     'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" ' +
     'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
-    '<xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>285751</xdr:colOff>' +
-    '<xdr:row>1</xdr:row><xdr:rowOff>85725</xdr:rowOff></xdr:from><xdr:ext cx="6115050" cy="968375"/>' +
+    '<xdr:oneCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>' + left + '</xdr:colOff>' +
+    '<xdr:row>' + row + '</xdr:row><xdr:rowOff>' + top + '</xdr:rowOff></xdr:from>' +
+    '<xdr:ext cx="' + width + '" cy="' + height + '"/>' +
     '<xdr:pic><xdr:nvPicPr><xdr:cNvPr id="1" name="Polyten" descr="Polyten"/><xdr:cNvPicPr/></xdr:nvPicPr>' +
     '<xdr:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></xdr:blipFill>' +
     '<xdr:spPr><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></xdr:spPr></xdr:pic>' +
@@ -432,8 +440,10 @@ function monthlyWorkbookEntries_(records, filters, isoToday, logoBase64) {
     const monthName = monthNames[Number(month.slice(5)) - 1];
     const title = monthName.toUpperCase() + ' ' + month.slice(0,4);
     for (let i = 0; i < Math.max(people.length,1); i += 7) {
+      const pagePeople = people.slice(i,i+7);
       sheets.push({name:title + (i ? ' (' + (i/7+1) + ')' : ''),
-        xml:monthlySheetXml_(month,people.slice(i,i+7),{from,to},monthName,!!logoBase64), logo:!!logoBase64});
+        xml:monthlySheetXml_(month,pagePeople,{from,to},monthName,!!logoBase64),
+        logo:!!logoBase64, singleBlock:pagePeople.length < 2});
     }
   }
   if (review.length) sheets.push({name:'Review',xml:timesheetReviewXml_(review)});
@@ -453,7 +463,7 @@ function monthlyWorkbookEntries_(records, filters, isoToday, logoBase64) {
     if (sheet.logo) {
       const drawing = 'drawing' + number + '.xml';
       add('xl/worksheets/_rels/sheet' + number + '.xml.rels',timesheetRelationships_([['drawing','../drawings/' + drawing]]));
-      add('xl/drawings/' + drawing,timesheetDrawing_(),'drawing+xml');
+      add('xl/drawings/' + drawing,timesheetDrawing_(sheet.singleBlock),'drawing+xml');
       add('xl/drawings/_rels/' + drawing + '.rels',timesheetRelationships_([['image','../media/image1.png']]));
     }
   });
